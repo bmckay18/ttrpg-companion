@@ -3,7 +3,7 @@
   --primary-colour: #e4ede5;
   --navigation-color: #29483b;
   --accent-color: #55876a;
-  --secondary-hover-color: rgba(246, 255, 239, 0.555);
+  --secondary-hover-color: rgb(240, 249, 246);
 }
 
 * {
@@ -49,7 +49,7 @@ button.outline {
 }
 
 button.outline:hover {
-  background-color: rgb(246, 255, 239);
+  background-color: var(--secondary-hover-color);
 }
 
 button:disabled {
@@ -67,4 +67,5 @@ dialog {
 input {
   border-radius: 6px;
   border: 2px solid rgb(151, 151, 151);
+  padding: 0.25rem 0.3rem;
 }
