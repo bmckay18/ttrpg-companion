@@ -10,6 +10,7 @@
       </div>
       <button (click)="modal.showModal()" class="create-campaign-button">Create Campaign</button>
     </section>
+    @if (!isLoading()) {
     <table>
       <thead>
         <tr>
@@ -20,7 +21,7 @@
         </tr>
       </thead>
       <tbody>
-        @for (campaign of campaigns$() | async; track campaign.id) {
+        @for (campaign of campaigns(); track campaign.id) {
           <tr (click)="openCampaign(campaign.id)">
             <td>{{ campaign.id }}</td>
             <td>{{ campaign.name }}</td>
@@ -30,6 +31,9 @@
         }
       </tbody>
     </table>
+  } @else {
+    <div class="skeleton table-skeleton"></div>
+  }
   </main>
 </div>
 
