@@ -7,13 +7,12 @@ import { INewNpcFormDetails } from './new-npc-form/new-npc-form-details';
 import { CombatTrackerService } from './services/combat-tracker-service';
 import { IHpChangeDto } from './interfaces/hp-change-dto';
 import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
-import { AsyncPipe } from '@angular/common';
 import { INewNpcRequest } from './services/new-npc-request';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-combat-tracker',
-  imports: [NpcCard, NewNpcForm, AsyncPipe],
+  imports: [NpcCard, NewNpcForm],
   templateUrl: './combat-tracker.html',
   styleUrl: './combat-tracker.css',
 })
@@ -27,9 +26,9 @@ export class CombatTracker implements OnInit {
   private route = inject(ActivatedRoute);
   campaignId = Number(this.route.parent?.snapshot.paramMap.get('id'));
 
-  npcData$ = signal<Observable<INpc[]>>(
-    this.combatTrackerService.getAllNpcsForCampaign(this.campaignId),
-  );
+  npcData = signal<INpc[]>([]);
+  isLoading = signal(true);
+  skeletonItems = Array.from({ length: 25 });
 
   ngOnInit() {
     this.refreshData();
@@ -54,7 +53,23 @@ export class CombatTracker implements OnInit {
   }
 
   refreshData() {
-    this.npcData$.set(this.combatTrackerService.getAllNpcsForCampaign(this.campaignId));
+    this.isLoading.set(true);
+
+    this.combatTrackerService
+      .getAllNpcsForCampaign(this.campaignId)
+      .pipe(
+        finalize(() => {
+          this.isLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (data) => {
+          this.npcData.set(data);
+        },
+        error: (err) => {
+          console.error(err);
+        },
+      });
   }
 
   updateTrackedHpList(payload: INpcHpChange) {

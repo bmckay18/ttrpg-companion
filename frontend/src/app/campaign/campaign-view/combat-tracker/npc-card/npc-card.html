@@ -1,15 +1,28 @@
-<div class="card" [title]="npcData().name">
-  <h3 class="name">{{ npcData().name }}</h3>
-  <p>HP: {{ npcData().currentHp }} / {{ npcData().maxHp }}</p>
-  <input
-    placeholder="Enter damage received"
-    type="text"
-    #hpChangedField
-    (input)="updateHp(hpChangedField.value)"
-    class="health-input"
-  />
-  <div class="button-container">
-    <button class="outline">View</button>
-    <button class="delete" (click)="isDeleted.emit(npcData().id)">Remove</button>
+@if (isLoading()) {
+  <div class="card skeleton-card">
+    <div class="skeleton-name skeleton"></div>
+    <div class="skeleton skeleton-paragraph"></div>
+    <div class="skeleton skeleton-input"></div>
+
+    <div class="button-container">
+      <div class="skeleton skeleton-button"></div>
+      <div class="skeleton skeleton-button"></div>
+    </div>
   </div>
-</div>
+} @else if (npcData(); as npc) {
+  <div class="card" [title]="npc.name">
+    <h3 class="name">{{ npc.name }}</h3>
+    <p>HP: {{ npc.currentHp }} / {{ npc.maxHp }}</p>
+    <input
+      placeholder="Enter damage received"
+      type="text"
+      #hpChangedField
+      (input)="updateHp(hpChangedField.value)"
+      class="health-input"
+    />
+    <div class="button-container">
+      <button class="outline">View</button>
+      <button class="delete" (click)="isDeleted.emit(npc.id)">Remove</button>
+    </div>
+  </div>
+}

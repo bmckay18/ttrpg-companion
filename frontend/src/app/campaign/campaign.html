@@ -10,26 +10,30 @@
       </div>
       <button (click)="modal.showModal()" class="create-campaign-button">Create Campaign</button>
     </section>
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Created</th>
-          <th>Last Modified</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (campaign of campaigns$() | async; track campaign.id) {
-          <tr (click)="openCampaign(campaign.id)">
-            <td>{{ campaign.id }}</td>
-            <td>{{ campaign.name }}</td>
-            <td>{{ campaign.creationDate | date: 'dd/MM/yyyy' }}</td>
-            <td>{{ campaign.modifiedDate | date: 'dd/MM/yyyy' }}</td>
+    @if (!isLoading()) {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Created</th>
+            <th>Last Modified</th>
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (campaign of campaigns(); track campaign.id) {
+            <tr (click)="openCampaign(campaign.id)">
+              <td>{{ campaign.id }}</td>
+              <td>{{ campaign.name }}</td>
+              <td>{{ campaign.creationDate | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ campaign.modifiedDate | date: 'dd/MM/yyyy' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="skeleton table-skeleton"></div>
+    }
   </main>
 </div>
 

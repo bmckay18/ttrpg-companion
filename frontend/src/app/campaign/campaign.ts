@@ -1,26 +1,28 @@
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, signal, viewChild } from '@angular/core';
 import { CampaignListService } from './campaign-list-service';
-import { Observable } from 'rxjs';
-import { AsyncPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { NewCampaignForm } from './new-campaign-form/new-campaign-form';
 import { ICampaign } from './campaign-interface';
 import { Router } from '@angular/router';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-campaign',
-  imports: [AsyncPipe, NewCampaignForm, DatePipe],
+  imports: [NewCampaignForm, DatePipe],
   templateUrl: './campaign.html',
   styleUrl: './campaign.css',
 })
-export class Campaign {
+export class Campaign implements OnInit {
   campaignListService = inject(CampaignListService);
   router = inject(Router);
-  campaigns$ = signal<Observable<ICampaign[]>>(this.campaignListService.getCampaignList(''));
+  campaigns = signal<ICampaign[]>([]);
 
   newCampaignModal = viewChild<ElementRef<HTMLDialogElement>>('modal');
   inputField = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
-  constructor() {
+  isLoading = signal(true);
+
+  ngOnInit(): void {
     this.searchCampaigns('');
   }
 
@@ -40,7 +42,23 @@ export class Campaign {
   }
 
   searchCampaigns(searchTerm: string) {
-    this.campaigns$.set(this.campaignListService.getCampaignList(searchTerm.trim().toLowerCase()));
+    this.isLoading.set(true);
+
+    this.campaignListService
+      .getCampaignList(searchTerm.trim().toLowerCase())
+      .pipe(
+        finalize(() => {
+          this.isLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (data) => {
+          this.campaigns.set(data);
+        },
+        error: (error) => {
+          console.error(error);
+        },
+      });
   }
 
   resetSearch() {

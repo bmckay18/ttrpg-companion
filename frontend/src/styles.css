@@ -69,3 +69,18 @@ input {
   border: 2px solid rgb(151, 151, 151);
   padding: 0.25rem 0.3rem;
 }
+
+.skeleton {
+  animation: skeleton-loading 1s linear infinite alternate;
+  border-radius: 6px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-color: hsl(0, 0%, 88%);
+  }
+
+  100% {
+    background-color: hsl(0, 0%, 81%);
+  }
+}
