@@ -9,14 +9,20 @@ import { INpcHpChange } from '../interfaces/npc-hp-change';
   styleUrl: './npc-card.css',
 })
 export class NpcCard implements OnChanges {
-  npcData = input.required<INpc>();
+  npcData = input<INpc | null>(null);
   resetTrigger = input(0);
+  isLoading = input<boolean>();
+
   hpChanged = output<INpcHpChange>();
   isDeleted = output<number>();
 
   inputField = viewChild<ElementRef<HTMLInputElement>>('hpChangedField');
 
-  updateHp(amount: string) {
+  updateHp(amount: string) {    
+    const npc = this.npcData();
+
+    if (!npc) return;
+
     let parsedNumber: number | null = Number(amount);
 
     if (Number.isNaN(parsedNumber) || parsedNumber === 0) {
@@ -24,7 +30,7 @@ export class NpcCard implements OnChanges {
     }
 
     this.hpChanged.emit({
-      id: this.npcData().id,
+      id: npc.id,
       hpChangeAmount: parsedNumber,
     });
   }

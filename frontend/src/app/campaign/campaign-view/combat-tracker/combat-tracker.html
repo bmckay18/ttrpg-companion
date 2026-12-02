@@ -5,14 +5,21 @@
 </section>
 
 <section class="card-section">
+  @if (isLoading()) {
+    @for (item of skeletonItems; track item) {
+      <app-npc-card [isLoading]="true"/>
+    }
+  } @else {
   @for (npc of npcData(); track npc.id) {
     <app-npc-card
       [npcData]="npc"
       (hpChanged)="updateTrackedHpList($event)"
       [resetTrigger]="resetCounter"
       (isDeleted)="deleteNpc($event)"
+      [isLoading]="false"
     />
   }
+}
 </section>
 
 <dialog #modal>

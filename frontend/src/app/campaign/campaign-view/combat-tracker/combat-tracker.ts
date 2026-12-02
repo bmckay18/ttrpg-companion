@@ -8,6 +8,7 @@ import { CombatTrackerService } from './services/combat-tracker-service';
 import { IHpChangeDto } from './interfaces/hp-change-dto';
 import { ActivatedRoute } from '@angular/router';
 import { INewNpcRequest } from './services/new-npc-request';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-combat-tracker',
@@ -26,6 +27,8 @@ export class CombatTracker implements OnInit {
   campaignId = Number(this.route.parent?.snapshot.paramMap.get('id'));
 
   npcData = signal<INpc[]>([]);
+  isLoading = signal(true);
+  skeletonItems = Array.from({length: 25});
 
   ngOnInit() {
     this.refreshData();
@@ -50,7 +53,13 @@ export class CombatTracker implements OnInit {
   }
 
   refreshData() {
-    this.combatTrackerService.getAllNpcsForCampaign(this.campaignId).subscribe({
+    this.isLoading.set(true);
+
+    this.combatTrackerService.getAllNpcsForCampaign(this.campaignId)
+    .pipe(finalize(() => {
+      this.isLoading.set(false);
+    }))
+    .subscribe({
       next: (data) => {
         this.npcData.set(data);
       },
