@@ -7,7 +7,7 @@ import { INpc } from './interfaces/npc';
 import { INpcHpChange } from './interfaces/npc-hp-change';
 import { IHpChangeDto } from './interfaces/hp-change-dto';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
-import { firstValueFrom, of } from 'rxjs';
+import { of } from 'rxjs';
 import { INewNpcRequest } from './services/new-npc-request';
 
 describe('CombatTracker', () => {
@@ -133,7 +133,7 @@ describe('CombatTracker', () => {
   });
 
   describe('refreshData', () => {
-    it('should call the combat tracker service and assign result to npcData', async () => {
+    it('should call the combat tracker service and assign result to npcData', () => {
       const npcData: INpc[] = [
         {
           id: 1,
@@ -155,9 +155,7 @@ describe('CombatTracker', () => {
 
       expect(combatTrackerServiceMock.getAllNpcsForCampaign).toHaveBeenCalled();
 
-      const result = await firstValueFrom(component.npcData$());
-
-      expect(result.length).toBe(2);
+      expect(component.npcData().length).toBe(2);
     });
   });
 

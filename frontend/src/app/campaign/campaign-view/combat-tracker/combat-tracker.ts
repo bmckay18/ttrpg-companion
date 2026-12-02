@@ -28,7 +28,7 @@ export class CombatTracker implements OnInit {
 
   npcData = signal<INpc[]>([]);
   isLoading = signal(true);
-  skeletonItems = Array.from({length: 25});
+  skeletonItems = Array.from({ length: 25 });
 
   ngOnInit() {
     this.refreshData();
@@ -55,18 +55,21 @@ export class CombatTracker implements OnInit {
   refreshData() {
     this.isLoading.set(true);
 
-    this.combatTrackerService.getAllNpcsForCampaign(this.campaignId)
-    .pipe(finalize(() => {
-      this.isLoading.set(false);
-    }))
-    .subscribe({
-      next: (data) => {
-        this.npcData.set(data);
-      },
-      error: (err) => {
-        console.error(err);
-      }
-    })
+    this.combatTrackerService
+      .getAllNpcsForCampaign(this.campaignId)
+      .pipe(
+        finalize(() => {
+          this.isLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (data) => {
+          this.npcData.set(data);
+        },
+        error: (err) => {
+          console.error(err);
+        },
+      });
   }
 
   updateTrackedHpList(payload: INpcHpChange) {

@@ -44,20 +44,21 @@ export class Campaign implements OnInit {
   searchCampaigns(searchTerm: string) {
     this.isLoading.set(true);
 
-    this.campaignListService.getCampaignList(searchTerm.trim().toLowerCase())
-    .pipe(
-      finalize(() => {
-        this.isLoading.set(false);
-      })
-    )
-    .subscribe({
-      next: (data) => {
-        this.campaigns.set(data);
-      },
-      error: (error) => {
-        console.error(error);
-      }
-    })
+    this.campaignListService
+      .getCampaignList(searchTerm.trim().toLowerCase())
+      .pipe(
+        finalize(() => {
+          this.isLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (data) => {
+          this.campaigns.set(data);
+        },
+        error: (error) => {
+          console.error(error);
+        },
+      });
   }
 
   resetSearch() {

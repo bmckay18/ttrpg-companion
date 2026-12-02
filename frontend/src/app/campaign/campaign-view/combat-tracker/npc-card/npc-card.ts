@@ -18,7 +18,7 @@ export class NpcCard implements OnChanges {
 
   inputField = viewChild<ElementRef<HTMLInputElement>>('hpChangedField');
 
-  updateHp(amount: string) {    
+  updateHp(amount: string) {
     const npc = this.npcData();
 
     if (!npc) return;
