@@ -18,6 +18,7 @@ import { finalize } from 'rxjs';
 })
 export class CombatTracker implements OnInit {
   newNpcDialog = viewChild<ElementRef<HTMLDialogElement>>('modal');
+  deleteAllNpcsDialog = viewChild<ElementRef<HTMLDialogElement>>('deleteModal');
   pendingHpChanges: Record<number, number> = {};
   resetCounter = 0;
 
@@ -116,5 +117,23 @@ export class CombatTracker implements OnInit {
         console.error(error);
       },
     });
+  }
+
+  deleteAllNpcs() {
+    this.combatTrackerService
+      .deleteAllNpcs(this.campaignId)
+      .pipe(
+        finalize(() => {
+          this.deleteAllNpcsDialog()?.nativeElement.close();
+        }),
+      )
+      .subscribe({
+        next: () => {
+          this.refreshData();
+        },
+        error: (err) => {
+          console.error(err);
+        },
+      });
   }
 }

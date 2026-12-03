@@ -45,5 +45,13 @@ namespace Api.Controllers
             await _combatTrackerService.DeleteNpcAsync(npcId, campaignId, UserId, cancellationToken);
             return NoContent();
         }
+
+        [HttpDelete]
+        [Route("{campaignId}/npcs")]
+        public async Task<IActionResult> DeleteAllNpcsAsync(int campaignId, CancellationToken cancellationToken)
+        {
+            await _combatTrackerService.DeleteNpcsAsync(campaignId, UserId, cancellationToken);
+            return NoContent();
+        }
     }
 }

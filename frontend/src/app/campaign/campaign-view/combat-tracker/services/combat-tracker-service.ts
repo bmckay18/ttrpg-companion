@@ -30,4 +30,8 @@ export class CombatTrackerService {
   deleteNpc(npcId: number, campaignId: number): Observable<void> {
     return this.http.delete<void>(`${environment.apiUrl}/campaigns/${campaignId}/npcs/${npcId}`);
   }
+
+  deleteAllNpcs(campaignId: number): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/campaigns/${campaignId}/npcs`);
+  }
 }

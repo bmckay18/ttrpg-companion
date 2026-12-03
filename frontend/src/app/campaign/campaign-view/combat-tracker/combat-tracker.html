@@ -1,6 +1,9 @@
 <section class="control-container">
-  <button class="outline" (click)="resetFields()">Clear Fields</button>
-  <button class="outline" (click)="submitHpChanges()">Update HP</button>
+  @if (npcData().length > 0) {
+    <button class="delete" (click)="deleteModal.showModal()">Delete All NPCs</button>
+    <button class="outline" (click)="resetFields()">Clear Fields</button>
+    <button class="outline" (click)="submitHpChanges()">Update HP</button>
+  }
   <button (click)="modal.showModal()">Add New NPC</button>
 </section>
 
@@ -24,7 +27,18 @@
 
 <dialog #modal>
   <h3 class="form-header-text">New NPC</h3>
-  <div class="form-section">
+  <div class="modal-content">
     <app-new-npc-form (npcDetails)="createNewNpc($event)" />
+  </div>
+</dialog>
+
+<dialog #deleteModal>
+  <h3 class="form-header-text">Delete All NPCs</h3>
+  <div class="modal-content">
+    <p class="p-margin">Are you sure you want to delete all NPCs?</p>
+    <div class="delete-npc-container">
+      <button class="outline" (click)="deleteModal.close()">Cancel</button>
+      <button class="delete" (click)="deleteAllNpcs()">Delete</button>
+    </div>
   </div>
 </dialog>

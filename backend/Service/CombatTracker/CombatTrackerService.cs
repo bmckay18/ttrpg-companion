@@ -70,7 +70,7 @@ namespace Service.CombatTracker
                 throw new ArgumentException("Duplicate NPC Ids are not allowed.");
             }
 
-            var accessibleNpcs = await GetAccessibleNpcsQuery(campaignId, userId, cancellationToken)
+            var accessibleNpcs = await GetAccessibleNpcsQuery(campaignId, userId)
                 .Where(x => npcIds.Contains(x.Id))
                 .ToDictionaryAsync(x => x.Id, cancellationToken);
 
@@ -103,13 +103,22 @@ namespace Service.CombatTracker
                 throw new ArgumentException("The NPC was not found.");
             }
 
-            var targetNpc = await GetAccessibleNpcsQuery(campaignId, userId, cancellationToken)
+            var targetNpc = await GetAccessibleNpcsQuery(campaignId, userId)
                 .Where(x => x.Id == npcId)
                 .FirstAsync(cancellationToken);
 
             _dbContext.Npcs.Remove(targetNpc);
 
             await _dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task DeleteNpcsAsync(int campaignId, Guid userId, CancellationToken cancellationToken)
+        {
+            await ValidateCampaignOwnershipAsync(campaignId, userId, cancellationToken);
+
+            var npcs = GetAccessibleNpcsQuery(campaignId, userId);
+
+            await npcs.ExecuteDeleteAsync(cancellationToken);
         }
 
         private async Task ValidateCampaignOwnershipAsync(int campaignId, Guid userId, CancellationToken cancellationToken)
@@ -124,7 +133,7 @@ namespace Service.CombatTracker
             }
         }
 
-        private IQueryable<Npc> GetAccessibleNpcsQuery(int campaignId, Guid userId, CancellationToken cancellationToken)
+        private IQueryable<Npc> GetAccessibleNpcsQuery(int campaignId, Guid userId)
         {
             return _dbContext.Npcs
                 .Join(_dbContext.Campaigns, outer => outer.CampaignId, inner => inner.Id, (outer, inner) => new
