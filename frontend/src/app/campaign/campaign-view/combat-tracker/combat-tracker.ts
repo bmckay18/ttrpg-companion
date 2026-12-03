@@ -79,8 +79,6 @@ export class CombatTracker implements OnInit {
     } else {
       this.pendingHpChanges[payload.id] = payload.hpChangeAmount;
     }
-
-    console.log(this.pendingHpChanges);
   }
 
   submitHpChanges() {
