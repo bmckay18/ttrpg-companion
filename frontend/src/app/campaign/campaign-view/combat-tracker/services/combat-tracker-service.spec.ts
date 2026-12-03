@@ -113,4 +113,18 @@ describe('CombatTrackerService', () => {
       request.flush([]);
     });
   });
+
+  describe('deleteAllNpcs', () => {
+    it('should call the API with the campaign ID', () => {
+      const campaignId = 3;
+
+      service.deleteAllNpcs(campaignId).subscribe();
+
+      const request = httpMock.expectOne(`${environment.apiUrl}/campaigns/${campaignId}/npcs`);
+
+      expect(request.request.method).toBe('DELETE');
+
+      request.flush([]);
+    });
+  });
 });

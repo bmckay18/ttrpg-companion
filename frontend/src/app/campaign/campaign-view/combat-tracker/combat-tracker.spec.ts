@@ -18,10 +18,12 @@ describe('CombatTracker', () => {
     createNewNpc: ReturnType<typeof vi.fn>;
     updateNpcHp: ReturnType<typeof vi.fn>;
     deleteNpc: ReturnType<typeof vi.fn>;
+    deleteAllNpcs: ReturnType<typeof vi.fn>;
   };
 
   let npcDataMock: INpc[];
   let modal: HTMLDialogElement | undefined;
+  let deleteModal: HTMLDialogElement | undefined;
 
   const campaignId = 123;
 
@@ -40,6 +42,7 @@ describe('CombatTracker', () => {
       createNewNpc: vi.fn().mockReturnValue(of([])),
       updateNpcHp: vi.fn().mockReturnValue(of([])),
       deleteNpc: vi.fn().mockReturnValue(of([])),
+      deleteAllNpcs: vi.fn().mockReturnValue(of([])),
     };
 
     await TestBed.configureTestingModule({
@@ -248,6 +251,30 @@ describe('CombatTracker', () => {
 
       expect(combatTrackerServiceMock.deleteNpc).toHaveBeenCalledWith(5, campaignId);
       expect(refreshDataSpy).toHaveBeenCalled();
+    });
+  });
+
+  describe('deleteAllNpcs', () => {
+    beforeEach(() => {
+      fixture.detectChanges();
+
+      deleteModal = component.deleteAllNpcsDialog()?.nativeElement;
+
+      if (deleteModal) {
+        deleteModal.close = vi.fn();
+      }
+    });
+
+    it('should call the delete all NPCs service', () => {
+      component.deleteAllNpcs();
+
+      expect(combatTrackerServiceMock.deleteAllNpcs).toHaveBeenCalled();
+    });
+
+    it('should close the modal after calling the service', () => {
+      component.deleteAllNpcs();
+
+      expect(deleteModal?.close).toHaveBeenCalled();
     });
   });
 });
