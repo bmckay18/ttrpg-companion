@@ -12,11 +12,11 @@
 
 .control-container {
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
   justify-content: flex-end;
 }
 
-.form-section {
+.modal-content {
   padding: 1rem;
 }
 
@@ -28,4 +28,15 @@
   color: white;
   padding: 0.5rem 0;
   border-bottom: 1px solid black;
+}
+
+.p-margin {
+  margin: 0;
+}
+
+.delete-npc-container {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
 }
