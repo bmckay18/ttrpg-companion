@@ -11,7 +11,14 @@ import { INewNpcFormDetails } from './new-npc-form-details';
 export class NewNpcForm {
   npcForm = new FormGroup({
     name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    hp: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    hp: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.min(1)],
+    }),
+    amountToCreate: new FormControl('1', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.min(1)],
+    }),
   });
 
   npcDetails = output<INewNpcFormDetails>();
@@ -24,6 +31,7 @@ export class NewNpcForm {
     const npcData: INewNpcFormDetails = {
       name: this.npcForm.controls.name.value,
       hp: this.npcForm.controls.hp.value,
+      amountToCreate: this.npcForm.controls.amountToCreate.value,
     };
 
     this.npcDetails.emit(npcData);

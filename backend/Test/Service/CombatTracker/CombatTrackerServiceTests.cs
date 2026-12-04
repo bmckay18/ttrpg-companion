@@ -52,7 +52,8 @@ namespace Test.Service.CombatTracker
             var request = new NewNpcRequestDto
             {
                 Name = "Harry",
-                Hp = 500
+                Hp = 500,
+                AmountToCreate = 1
             };
 
             await _service.CreateNpcAsync(request, 1, _userId, CancellationToken.None);
@@ -71,7 +72,8 @@ namespace Test.Service.CombatTracker
             var request = new NewNpcRequestDto
             {
                 Name = "Harry",
-                Hp = 500
+                Hp = 500,
+                AmountToCreate = 1
             };
 
             Assert.ThrowsAsync<InvalidOperationException>(async () => await _service.CreateNpcAsync(request, 2, _userId, CancellationToken.None));
@@ -83,7 +85,8 @@ namespace Test.Service.CombatTracker
             var request = new NewNpcRequestDto
             {
                 Name = "",
-                Hp = 500
+                Hp = 500,
+                AmountToCreate = 1
             };
 
             Assert.ThrowsAsync<InvalidOperationException>(async () => await _service.CreateNpcAsync(request, 1, _userId, CancellationToken.None));
@@ -95,10 +98,44 @@ namespace Test.Service.CombatTracker
             var request = new NewNpcRequestDto
             {
                 Name = "Harry",
-                Hp = -500
+                Hp = -500,
+                AmountToCreate = 1
             };
 
             Assert.ThrowsAsync<InvalidOperationException>(async () => await _service.CreateNpcAsync(request, 1, _userId, CancellationToken.None));
+        }
+
+        [Test]
+        public async Task CreateNpcAsync_CreatesMultipleNpcs_WhenAmountToCreateIsGreaterThanOne()
+        {
+            var request = new NewNpcRequestDto
+            {
+                Name = "Harry",
+                Hp = 100,
+                AmountToCreate = 5
+            };
+
+            await _service.CreateNpcAsync(request, 1, _userId, CancellationToken.None);
+
+            var npcs = await _dbContext.Npcs.Where(x => x.CampaignId == 1).ToListAsync();
+
+            Assert.That(npcs.Count(), Is.EqualTo(5));
+            Assert.That(npcs.Any(x => x.Name == "Harry 1"), Is.True);
+            Assert.That(npcs.Any(x => x.Name == "Harry 5"), Is.True);
+        }
+
+        [TestCase(0)]
+        [TestCase(-5)]
+        public async Task CreateNpcAsync_ThrowsArgumentException_WhenAmountToCreateIsLessThanOrEqualToZero(int amountToCreate)
+        {
+            var request = new NewNpcRequestDto
+            {
+                Name = "Harry",
+                Hp = 100,
+                AmountToCreate = amountToCreate
+            };
+
+            Assert.ThrowsAsync<ArgumentException>(async () => await _service.CreateNpcAsync(request, 1, _userId, CancellationToken.None));
         }
 
         [Test]

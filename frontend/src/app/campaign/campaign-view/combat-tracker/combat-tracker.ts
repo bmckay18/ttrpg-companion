@@ -40,6 +40,7 @@ export class CombatTracker implements OnInit {
     const npcRequest: INewNpcRequest = {
       name: npcDetails.name,
       hp: Number(npcDetails.hp),
+      amountToCreate: Number(npcDetails.amountToCreate),
     };
 
     this.combatTrackerService.createNewNpc(npcRequest, this.campaignId).subscribe({
