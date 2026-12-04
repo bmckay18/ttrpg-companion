@@ -9,7 +9,7 @@
 
 <section class="card-section">
   @if (isLoading()) {
-    @for (item of skeletonItems; track item) {
+    @for (item of skeletonItems; track $index) {
       <app-npc-card [isLoading]="true" />
     }
   } @else {
@@ -37,8 +37,12 @@
   <div class="modal-content">
     <p class="p-margin">Are you sure you want to delete all NPCs?</p>
     <div class="delete-npc-container">
-      <button class="outline" (click)="deleteModal.close()">Cancel</button>
-      <button class="delete" (click)="deleteAllNpcs()">Delete</button>
+      <button class="outline" (click)="deleteModal.close()" [disabled]="isDeleting()">
+        Cancel
+      </button>
+      <button class="fill-delete" (click)="deleteAllNpcs()" [disabled]="isDeleting()">
+        Delete
+      </button>
     </div>
   </div>
 </dialog>
