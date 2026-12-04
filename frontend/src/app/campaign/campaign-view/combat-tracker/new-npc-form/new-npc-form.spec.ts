@@ -44,6 +44,7 @@ describe('NewNpcForm', () => {
       component.npcForm.setValue({
         name: 'John',
         hp: '123',
+        amountToCreate: '1',
       });
 
       expect(component.npcForm.valid).toBe(true);
@@ -75,6 +76,7 @@ describe('NewNpcForm', () => {
       const expectedFormData = {
         name: 'John',
         hp: '123',
+        amountToCreate: '1',
       };
 
       component.npcForm.setValue(expectedFormData);
@@ -92,6 +94,7 @@ describe('NewNpcForm', () => {
       const expectedFormData = {
         name: 'John',
         hp: '123',
+        amountToCreate: '1',
       };
 
       const formResetSpy = vi.spyOn(component.npcForm, 'reset');

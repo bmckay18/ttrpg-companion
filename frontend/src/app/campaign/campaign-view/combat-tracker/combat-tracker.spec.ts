@@ -95,11 +95,13 @@ describe('CombatTracker', () => {
       const mockNpcDetails: INewNpcFormDetails = {
         name: 'John',
         hp: '15',
+        amountToCreate: '1',
       };
 
       const expectedNpcDetails: INewNpcRequest = {
         name: 'John',
         hp: 15,
+        amountToCreate: 1,
       };
 
       component.createNewNpc(mockNpcDetails);
@@ -116,6 +118,7 @@ describe('CombatTracker', () => {
       const mockNpcDetails: INewNpcFormDetails = {
         name: 'John',
         hp: '15',
+        amountToCreate: '1',
       };
 
       component.createNewNpc(mockNpcDetails);
@@ -127,6 +130,7 @@ describe('CombatTracker', () => {
       const mockNpcDetails: INewNpcFormDetails = {
         name: 'John',
         hp: '15',
+        amountToCreate: '1',
       };
 
       component.createNewNpc(mockNpcDetails);

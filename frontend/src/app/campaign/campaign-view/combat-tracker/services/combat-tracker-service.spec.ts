@@ -58,6 +58,7 @@ describe('CombatTrackerService', () => {
       const payload: INewNpcRequest = {
         name: 'The Lich',
         hp: 150,
+        amountToCreate: 1,
       };
 
       const campaignId = 5;
