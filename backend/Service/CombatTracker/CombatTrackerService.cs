@@ -27,6 +27,7 @@ namespace Service.CombatTracker
                     CurrentHp = x.CurrentHp,
                     MaxHp = x.MaxHp
                 })
+                .OrderBy(x => x.Id)
                 .ToListAsync(cancellationToken);
         }
 
@@ -34,6 +35,11 @@ namespace Service.CombatTracker
         {
             await ValidateCampaignOwnershipAsync(campaignId, userId, cancellationToken);
 
+            if (requestData.AmountToCreate <= 0)
+            {
+                throw new ArgumentException("The amount to create must be greater than 0.");
+            }
+            
             if (string.IsNullOrWhiteSpace(requestData.Name))
             {
                 throw new InvalidOperationException("The name must not be empty.");
@@ -44,15 +50,33 @@ namespace Service.CombatTracker
                 throw new InvalidOperationException("The HP amount must be greater than 0.");
             }
 
-            var newNpc = new Npc
-            {
-                Name = requestData.Name,
-                CurrentHp = requestData.Hp,
-                MaxHp = requestData.Hp,
-                CampaignId = campaignId
-            };
+            var listOfNpcs = new List<Npc>(requestData.AmountToCreate);
 
-            _dbContext.Npcs.Add(newNpc);
+            if (requestData.AmountToCreate == 1)
+            {
+                listOfNpcs.Add(new Npc
+                {
+                    Name = requestData.Name,
+                    CurrentHp = requestData.Hp,
+                    MaxHp = requestData.Hp,
+                    CampaignId = campaignId
+                });
+            }
+            else
+            {
+                for (var i = 1; i <= requestData.AmountToCreate; i++)
+                {
+                    listOfNpcs.Add(new Npc
+                    {
+                        Name = $"{requestData.Name} {i}",
+                        CurrentHp = requestData.Hp,
+                        MaxHp = requestData.Hp,
+                        CampaignId = campaignId
+                    });
+                }
+            }
+
+            _dbContext.Npcs.AddRange(listOfNpcs);
             await _dbContext.SaveChangesAsync(cancellationToken);
         }
 
