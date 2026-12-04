@@ -43,6 +43,17 @@ button.delete:hover {
   background-color: rgb(255, 243, 243);
 }
 
+button.fill-delete {
+  color: white;
+  background-color: #e90000;
+  border-color: #e90000;
+}
+
+button.fill-delete:hover {
+  background-color: #bb0707;
+  border-color: #bb0707;
+}
+
 button.outline {
   color: var(--accent-color);
   background-color: white;
@@ -56,6 +67,7 @@ button:disabled {
   background: grey;
   border-color: black;
   cursor: default;
+  color: white;
 }
 
 dialog {

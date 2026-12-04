@@ -29,6 +29,7 @@ export class CombatTracker implements OnInit {
 
   npcData = signal<INpc[]>([]);
   isLoading = signal(true);
+  isDeleting = signal(false);
   skeletonItems = Array.from({ length: 25 });
 
   ngOnInit() {
@@ -118,11 +119,14 @@ export class CombatTracker implements OnInit {
   }
 
   deleteAllNpcs() {
+    this.isDeleting.set(true);
+
     this.combatTrackerService
       .deleteAllNpcs(this.campaignId)
       .pipe(
         finalize(() => {
           this.deleteAllNpcsDialog()?.nativeElement.close();
+          this.isDeleting.set(false);
         }),
       )
       .subscribe({
