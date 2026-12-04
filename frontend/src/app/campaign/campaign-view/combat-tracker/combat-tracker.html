@@ -1,8 +1,12 @@
 <section class="control-container">
-  @if (npcData().length > 0) {
+  @if (npcData().length > 0 && !isLoading()) {
     <button class="delete" (click)="deleteModal.showModal()">Delete All NPCs</button>
     <button class="outline" (click)="resetFields()">Clear Fields</button>
     <button class="outline" (click)="submitHpChanges()">Update HP</button>
+  } @else if (isLoading()) {
+    <div class="skeleton button-skeleton"></div>
+    <div class="skeleton button-skeleton"></div>
+    <div class="skeleton button-skeleton"></div>
   }
   <button (click)="modal.showModal()">Add New NPC</button>
 </section>
