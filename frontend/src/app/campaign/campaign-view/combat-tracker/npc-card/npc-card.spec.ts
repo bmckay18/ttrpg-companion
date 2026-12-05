@@ -40,6 +40,7 @@ describe('NpcCard', () => {
       const expectedResult: INpcHpChange = {
         id: 1,
         hpChangeAmount: 15,
+        bulkUpdate: false
       };
 
       component.hpChanged.subscribe(emitSpy);
@@ -55,6 +56,7 @@ describe('NpcCard', () => {
       const expectedResult: INpcHpChange = {
         id: 1,
         hpChangeAmount: null,
+        bulkUpdate: false
       };
 
       component.hpChanged.subscribe(emitSpy);
@@ -70,6 +72,7 @@ describe('NpcCard', () => {
       const expectedResult: INpcHpChange = {
         id: 1,
         hpChangeAmount: null,
+        bulkUpdate: false
       };
 
       component.hpChanged.subscribe(emitSpy);
@@ -82,7 +85,7 @@ describe('NpcCard', () => {
 
   describe('ngOnChanges', () => {
     it('should clear input field on reset trigger', () => {
-      const input = fixture.nativeElement.querySelector('input');
+      const input = fixture.nativeElement.querySelector('#hp-changed-field');
 
       input.value = '50';
 

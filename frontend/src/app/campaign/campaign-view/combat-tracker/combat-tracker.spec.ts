@@ -171,6 +171,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: 5,
+        bulkUpdate: false
       };
 
       component.updateTrackedHpList(payload);
@@ -182,6 +183,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: 5,
+        bulkUpdate: false
       };
 
       component.pendingHpChanges[1] = 10;
@@ -195,6 +197,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: null,
+        bulkUpdate: false
       };
 
       component.pendingHpChanges[1] = 5;
