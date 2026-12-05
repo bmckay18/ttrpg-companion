@@ -16,6 +16,8 @@ export class NpcCard implements OnChanges {
   hpChanged = output<INpcHpChange>();
   isDeleted = output<number>();
 
+  isBulkUpdate = false;
+
   inputField = viewChild<ElementRef<HTMLInputElement>>('hpChangedField');
 
   updateHp(amount: string) {
@@ -32,11 +34,21 @@ export class NpcCard implements OnChanges {
     this.hpChanged.emit({
       id: npc.id,
       hpChangeAmount: parsedNumber,
+      bulkUpdate: this.isBulkUpdate,
     });
   }
 
   ngOnChanges() {
     if (this.inputField()) {
+      this.inputField()!.nativeElement.value = '';
+    }
+  }
+
+  applyBulkUpdateStatus(status: boolean) {
+    this.isBulkUpdate = status;
+
+    if (status) {
+      this.updateHp('0');
       this.inputField()!.nativeElement.value = '';
     }
   }

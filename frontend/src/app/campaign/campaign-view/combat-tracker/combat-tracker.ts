@@ -19,7 +19,9 @@ import { finalize } from 'rxjs';
 export class CombatTracker implements OnInit {
   newNpcDialog = viewChild<ElementRef<HTMLDialogElement>>('modal');
   deleteAllNpcsDialog = viewChild<ElementRef<HTMLDialogElement>>('deleteModal');
+  bulkUpdateInput = viewChild<ElementRef<HTMLInputElement>>('bulkUpdateAmount');
   pendingHpChanges: Record<number, number> = {};
+  pendingBulkHpChanges = new Set<number>([]);
   resetCounter = 0;
 
   combatTrackerService = inject(CombatTrackerService);
@@ -76,6 +78,15 @@ export class CombatTracker implements OnInit {
   }
 
   updateTrackedHpList(payload: INpcHpChange) {
+    if (payload.bulkUpdate) {
+      delete this.pendingHpChanges[payload.id];
+      this.pendingBulkHpChanges.add(payload.id);
+
+      return;
+    } else {
+      this.pendingBulkHpChanges.delete(payload.id);
+    }
+
     if (payload.hpChangeAmount === null) {
       delete this.pendingHpChanges[payload.id];
     } else {
@@ -92,6 +103,12 @@ export class CombatTracker implements OnInit {
         }) as IHpChangeDto,
     );
 
+    if (this.pendingBulkHpChanges.size > 0) {
+      const pendingBulkChanges = this.#getBulkUpdateArray();
+
+      payload.push(...pendingBulkChanges);
+    }
+
     this.combatTrackerService.updateNpcHp(payload, this.campaignId).subscribe({
       next: () => {
         this.resetFields();
@@ -103,9 +120,34 @@ export class CombatTracker implements OnInit {
     });
   }
 
+  #getBulkUpdateArray(): IHpChangeDto[] {
+    const bulkUpdateInput = this.bulkUpdateInput();
+
+    if (!bulkUpdateInput) return [];
+
+    const parsedAmount = Number(bulkUpdateInput.nativeElement.value);
+
+    if (Number.isNaN(parsedAmount)) {
+      console.error('Bulk update amount must be a valid number.');
+      return [];
+    }
+
+    const pendingChanges: IHpChangeDto[] = [];
+
+    this.pendingBulkHpChanges.forEach((id) => {
+      pendingChanges.push({
+        id: id,
+        hpAmountChanged: parsedAmount,
+      });
+    });
+
+    return pendingChanges;
+  }
+
   resetFields() {
     this.resetCounter++;
     this.pendingHpChanges = {};
+    this.pendingBulkHpChanges.clear();
   }
 
   deleteNpc(id: number) {

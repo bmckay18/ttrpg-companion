@@ -41,6 +41,12 @@
   margin-top: 0.5rem;
 }
 
+.bulk-update-controls {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+}
+
 .button-skeleton {
   width: 7.5rem;
 }
