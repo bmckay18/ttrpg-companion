@@ -12,13 +12,21 @@
 } @else if (npcData(); as npc) {
   <div class="card" [title]="npc.name">
     <h3 class="name">{{ npc.name }}</h3>
-    <p>HP: {{ npc.currentHp }} / {{ npc.maxHp }}</p>
+    <div class="hp-section">
+      <p>HP: {{ npc.currentHp }} / {{ npc.maxHp }}</p>
+      <label>
+        <input type="checkbox" #bulkUpdate (change)="applyBulkUpdateStatus(bulkUpdate.checked)" />
+        Bulk Update
+      </label>
+    </div>
     <input
-      placeholder="Enter damage received"
+      placeholder="Enter HP amount"
       type="text"
+      id="hp-changed-field"
       #hpChangedField
       (input)="updateHp(hpChangedField.value)"
       class="health-input"
+      [disabled]="isBulkUpdate"
     />
     <div class="button-container">
       <button class="outline">View</button>

@@ -82,6 +82,18 @@ input {
   padding: 0.25rem 0.3rem;
 }
 
+input[type='checkbox']:hover {
+  cursor: pointer;
+}
+
+input[type='text']:disabled::placeholder {
+  color: black;
+}
+
+input[type='text']:disabled {
+  background-color: #dad9d9;
+}
+
 .skeleton {
   animation: skeleton-loading 1s linear infinite alternate;
   border-radius: 6px;

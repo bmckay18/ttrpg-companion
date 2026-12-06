@@ -40,6 +40,12 @@
   width: 100%;
 }
 
+.hp-section {
+  display: flex;
+  width: 100%;
+  justify-content: space-evenly;
+}
+
 .skeleton-card {
   height: 100px;
 }
