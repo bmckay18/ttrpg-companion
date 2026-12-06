@@ -132,6 +132,8 @@ export class CombatTracker implements OnInit {
       return [];
     }
 
+    if (parsedAmount === 0) return [];
+
     const pendingChanges: IHpChangeDto[] = [];
 
     this.pendingBulkHpChanges.forEach((id) => {

@@ -171,7 +171,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: 5,
-        bulkUpdate: false
+        bulkUpdate: false,
       };
 
       component.updateTrackedHpList(payload);
@@ -183,7 +183,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: 5,
-        bulkUpdate: false
+        bulkUpdate: false,
       };
 
       component.pendingHpChanges[1] = 10;
@@ -197,7 +197,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: null,
-        bulkUpdate: false
+        bulkUpdate: false,
       };
 
       component.pendingHpChanges[1] = 5;
@@ -211,7 +211,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: 5,
-        bulkUpdate: true
+        bulkUpdate: true,
       };
 
       component.updateTrackedHpList(payload);
@@ -223,7 +223,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: 5,
-        bulkUpdate: true
+        bulkUpdate: true,
       };
 
       component.pendingHpChanges[1] = 5;
@@ -238,7 +238,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: null,
-        bulkUpdate: false
+        bulkUpdate: false,
       };
 
       component.pendingBulkHpChanges.add(1);
@@ -252,7 +252,7 @@ describe('CombatTracker', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: 10,
-        bulkUpdate: false
+        bulkUpdate: false,
       };
 
       component.pendingBulkHpChanges.add(1);
@@ -298,7 +298,7 @@ describe('CombatTracker', () => {
 
       component.pendingHpChanges[1] = 5;
       component.pendingBulkHpChanges.add(2);
-      
+
       const input = component.bulkUpdateInput()?.nativeElement;
 
       if (input) {
@@ -308,24 +308,27 @@ describe('CombatTracker', () => {
       const expectedPayload: IHpChangeDto[] = [
         {
           id: 1,
-          hpAmountChanged: 5
+          hpAmountChanged: 5,
         },
         {
           id: 2,
-          hpAmountChanged: -10
-        }
+          hpAmountChanged: -10,
+        },
       ];
 
       component.submitHpChanges();
 
-      expect(combatTrackerServiceMock.updateNpcHp).toHaveBeenCalledWith(expectedPayload, campaignId);
+      expect(combatTrackerServiceMock.updateNpcHp).toHaveBeenCalledWith(
+        expectedPayload,
+        campaignId,
+      );
     });
 
     it('should submit the bulk NPC changes when no pending HP changes exist', () => {
       fixture.detectChanges();
 
       component.pendingBulkHpChanges.add(2);
-      
+
       const input = component.bulkUpdateInput()?.nativeElement;
 
       if (input) {
@@ -335,13 +338,70 @@ describe('CombatTracker', () => {
       const expectedPayload: IHpChangeDto[] = [
         {
           id: 2,
-          hpAmountChanged: -10
-        }
+          hpAmountChanged: -10,
+        },
       ];
 
       component.submitHpChanges();
 
-      expect(combatTrackerServiceMock.updateNpcHp).toHaveBeenCalledWith(expectedPayload, campaignId);
+      expect(combatTrackerServiceMock.updateNpcHp).toHaveBeenCalledWith(
+        expectedPayload,
+        campaignId,
+      );
+    });
+
+    it('should not submit bulk pending HP changes if input value is zero', () => {
+      fixture.detectChanges();
+
+      component.pendingHpChanges[1] = 5;
+      component.pendingBulkHpChanges.add(2);
+
+      const input = component.bulkUpdateInput()?.nativeElement;
+
+      if (input) {
+        input.value = '0';
+      }
+
+      const expectedPayload: IHpChangeDto[] = [
+        {
+          id: 1,
+          hpAmountChanged: 5,
+        },
+      ];
+
+      component.submitHpChanges();
+
+      expect(combatTrackerServiceMock.updateNpcHp).toHaveBeenCalledWith(
+        expectedPayload,
+        campaignId,
+      );
+    });
+
+    it('should not submit bulk pending HP changes if input value is not a number', () => {
+      fixture.detectChanges();
+
+      component.pendingHpChanges[1] = 5;
+      component.pendingBulkHpChanges.add(2);
+
+      const input = component.bulkUpdateInput()?.nativeElement;
+
+      if (input) {
+        input.value = 'abc123';
+      }
+
+      const expectedPayload: IHpChangeDto[] = [
+        {
+          id: 1,
+          hpAmountChanged: 5,
+        },
+      ];
+
+      component.submitHpChanges();
+
+      expect(combatTrackerServiceMock.updateNpcHp).toHaveBeenCalledWith(
+        expectedPayload,
+        campaignId,
+      );
     });
   });
 

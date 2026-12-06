@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NpcCard } from './npc-card';
 import { INpc } from '../interfaces/npc';
 import { INpcHpChange } from '../interfaces/npc-hp-change';
-import { apply } from '@angular/forms/signals';
 
 describe('NpcCard', () => {
   let component: NpcCard;
@@ -41,7 +40,7 @@ describe('NpcCard', () => {
       const expectedResult: INpcHpChange = {
         id: 1,
         hpChangeAmount: 15,
-        bulkUpdate: false
+        bulkUpdate: false,
       };
 
       component.hpChanged.subscribe(emitSpy);
@@ -57,7 +56,7 @@ describe('NpcCard', () => {
       const expectedResult: INpcHpChange = {
         id: 1,
         hpChangeAmount: null,
-        bulkUpdate: false
+        bulkUpdate: false,
       };
 
       component.hpChanged.subscribe(emitSpy);
@@ -73,7 +72,7 @@ describe('NpcCard', () => {
       const expectedResult: INpcHpChange = {
         id: 1,
         hpChangeAmount: null,
-        bulkUpdate: false
+        bulkUpdate: false,
       };
 
       component.hpChanged.subscribe(emitSpy);
@@ -118,7 +117,7 @@ describe('NpcCard', () => {
 
     it('should call the updateHp function with a value of 0', () => {
       component.updateHp = vi.fn();
-      
+
       component.applyBulkUpdateStatus(true);
 
       expect(component.updateHp).toHaveBeenCalledWith('0');
@@ -131,5 +130,5 @@ describe('NpcCard', () => {
 
       expect(component.updateHp).not.toHaveBeenCalled();
     });
-  })
+  });
 });
