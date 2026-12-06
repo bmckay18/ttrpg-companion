@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Service.Campaigns;
 using Service.CombatTracker;
+using Service.NpcLibrary;
 using Service.UserDetails;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -70,6 +71,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICampaignListService, CampaignListService>();
 builder.Services.AddScoped<ICombatTrackerService, CombatTrackerService>();
+builder.Services.AddScoped<INpcLibraryService, NpcLibraryService>();
 
 builder.Services.AddHealthChecks();
 

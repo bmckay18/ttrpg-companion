@@ -13,6 +13,7 @@ namespace Data
         public DbSet<Campaign> Campaigns => Set<Campaign>();
         public DbSet<Npc> Npcs => Set<Npc>();
         public DbSet<User> Users => Set<User>();
+        public DbSet<NpcTemplate> NpcTemplates => Set<NpcTemplate>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
