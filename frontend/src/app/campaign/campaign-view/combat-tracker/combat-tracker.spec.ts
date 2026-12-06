@@ -193,7 +193,7 @@ describe('CombatTracker', () => {
       expect(component.pendingHpChanges[1]).toBe(5);
     });
 
-    it('should delete record if valus is null', () => {
+    it('should delete record if value is null', () => {
       const payload: INpcHpChange = {
         id: 1,
         hpChangeAmount: null,
@@ -205,6 +205,62 @@ describe('CombatTracker', () => {
       component.updateTrackedHpList(payload);
 
       expect('1' in component.pendingHpChanges).toBe(false);
+    });
+
+    it('should add bulk update NPC to bulk update list if bulk update is true', () => {
+      const payload: INpcHpChange = {
+        id: 1,
+        hpChangeAmount: 5,
+        bulkUpdate: true
+      };
+
+      component.updateTrackedHpList(payload);
+
+      expect(component.pendingBulkHpChanges.has(1)).toBe(true);
+    });
+
+    it('should delete bulk update NPC from normal pending changes list if bulk update is true', () => {
+      const payload: INpcHpChange = {
+        id: 1,
+        hpChangeAmount: 5,
+        bulkUpdate: true
+      };
+
+      component.pendingHpChanges[1] = 5;
+
+      component.updateTrackedHpList(payload);
+
+      expect('1' in component.pendingHpChanges).toBe(false);
+      expect(component.pendingBulkHpChanges.has(1)).toBe(true);
+    });
+
+    it('should delete bulk update NPC from bulk update list if bulkUpdate is false', () => {
+      const payload: INpcHpChange = {
+        id: 1,
+        hpChangeAmount: null,
+        bulkUpdate: false
+      };
+
+      component.pendingBulkHpChanges.add(1);
+
+      component.updateTrackedHpList(payload);
+
+      expect(component.pendingBulkHpChanges.has(1)).toBe(false);
+    });
+
+    it('should delete bulk update NPC from bulk update list and add to pending HP changes if bulkUpdate is false and hp change amount is greater than zero', () => {
+      const payload: INpcHpChange = {
+        id: 1,
+        hpChangeAmount: 10,
+        bulkUpdate: false
+      };
+
+      component.pendingBulkHpChanges.add(1);
+
+      component.updateTrackedHpList(payload);
+
+      expect(component.pendingBulkHpChanges.has(1)).toBe(false);
+      expect('1' in component.pendingHpChanges).toBe(true);
     });
   });
 
@@ -236,17 +292,70 @@ describe('CombatTracker', () => {
       expect(refreshDataSpy).toHaveBeenCalled();
       expect(resetFieldsSpy).toHaveBeenCalled();
     });
+
+    it('should combine bulk update list and pending HP changes into single payload', () => {
+      fixture.detectChanges();
+
+      component.pendingHpChanges[1] = 5;
+      component.pendingBulkHpChanges.add(2);
+      
+      const input = component.bulkUpdateInput()?.nativeElement;
+
+      if (input) {
+        input.value = '-10';
+      }
+
+      const expectedPayload: IHpChangeDto[] = [
+        {
+          id: 1,
+          hpAmountChanged: 5
+        },
+        {
+          id: 2,
+          hpAmountChanged: -10
+        }
+      ];
+
+      component.submitHpChanges();
+
+      expect(combatTrackerServiceMock.updateNpcHp).toHaveBeenCalledWith(expectedPayload, campaignId);
+    });
+
+    it('should submit the bulk NPC changes when no pending HP changes exist', () => {
+      fixture.detectChanges();
+
+      component.pendingBulkHpChanges.add(2);
+      
+      const input = component.bulkUpdateInput()?.nativeElement;
+
+      if (input) {
+        input.value = '-10';
+      }
+
+      const expectedPayload: IHpChangeDto[] = [
+        {
+          id: 2,
+          hpAmountChanged: -10
+        }
+      ];
+
+      component.submitHpChanges();
+
+      expect(combatTrackerServiceMock.updateNpcHp).toHaveBeenCalledWith(expectedPayload, campaignId);
+    });
   });
 
   describe('resetFields', () => {
     it('should increment reset counter and clear pending HP changes', () => {
       component.pendingHpChanges[1] = 5;
+      component.pendingBulkHpChanges.add(2);
       component.resetCounter = 1;
 
       component.resetFields();
 
       expect(component.resetCounter).toBe(2);
       expect('1' in component.pendingHpChanges).toBe(false);
+      expect(component.pendingBulkHpChanges.size).toBe(0);
     });
   });
 

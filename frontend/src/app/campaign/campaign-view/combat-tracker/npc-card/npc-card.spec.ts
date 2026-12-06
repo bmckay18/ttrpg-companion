@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NpcCard } from './npc-card';
 import { INpc } from '../interfaces/npc';
 import { INpcHpChange } from '../interfaces/npc-hp-change';
+import { apply } from '@angular/forms/signals';
 
 describe('NpcCard', () => {
   let component: NpcCard;
@@ -107,4 +108,28 @@ describe('NpcCard', () => {
       expect(emitSpy).toHaveBeenCalledWith(5);
     });
   });
+
+  describe('applyBulkUpdateStatus', () => {
+    it('should set the isBulkUpdate flag to the status when called', () => {
+      component.applyBulkUpdateStatus(true);
+
+      expect(component.isBulkUpdate).toBe(true);
+    });
+
+    it('should call the updateHp function with a value of 0', () => {
+      component.updateHp = vi.fn();
+      
+      component.applyBulkUpdateStatus(true);
+
+      expect(component.updateHp).toHaveBeenCalledWith('0');
+    });
+
+    it('should not call the updateHp function when the status is false', () => {
+      component.updateHp = vi.fn();
+
+      component.applyBulkUpdateStatus(false);
+
+      expect(component.updateHp).not.toHaveBeenCalled();
+    });
+  })
 });
